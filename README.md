@@ -19,7 +19,7 @@ Without `refine`, it returns the same triangles in the same order as earcut 3.3.
 ## Install
 
 ```sh
-blood pkg add github:lassenordahl/blood-earcut@v0.2.0 --name=blood_earcut
+blood pkg add github:lassenordahl/blood-earcut@v0.2.1 --name=blood_earcut
 blood pkg add math
 ```
 
