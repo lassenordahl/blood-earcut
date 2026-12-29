@@ -140,7 +140,7 @@ number of triangles is the same, but the triangles can differ.
 
 ## Versions
 
-Tested with Blood 0.0.19, 0.0.21 and 0.0.22. 0.2.x releases have no breaking changes. See the
+Tested with Blood 0.0.19, 0.0.21, 0.0.22 and 0.0.26. 0.2.x releases have no breaking changes. See the
 [changelog](https://github.com/lassenordahl/blood-earcut/blob/main/CHANGELOG.md).
 
 ## License
