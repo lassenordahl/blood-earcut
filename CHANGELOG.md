@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1
+
+Documentation only. The API and the triangles are the same as in 0.2.0. Tested with Blood 0.0.19,
+0.0.21, 0.0.22 and 0.0.26.
+
+- The README shows how to triangulate points of any type, and in `f64`, with `triangulate_with`.
+- The repository is built with Blood 0.0.26, pinned in `workspace.blood`. Projects that use the
+  package choose their own version.
+
 ## 0.2.0
 
 The API and the triangles are the same as in 0.1.0. Tested with Blood 0.0.19, 0.0.21 and 0.0.22.

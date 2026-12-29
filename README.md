@@ -2,8 +2,9 @@
 
 [![The buildings of Lower Manhattan in red, seen from above and to the side.](site/preview/card.png)](https://lassenordahl.github.io/blood-earcut/)
 
-A [Blood](https://blood-lang.org) port of [Mapbox's earcut](https://github.com/mapbox/earcut), a
-polygon triangulation library.
+Polygon triangulation with holes for [Blood](https://blood-lang.org): turns GeoJSON and other map
+polygons, building footprints, floor plans and font outlines into triangles for rendering. A port of
+[Mapbox's earcut](https://github.com/mapbox/earcut), with 3D polygons and extrusion added.
 
 Without `refine`, it returns the same triangles in the same order as earcut 3.3.0
 ([comparison](#output-compared-with-earcut)). The port adds:
@@ -51,6 +52,22 @@ pub fn main() needs { std.sys.Host } fails { std.sys.IoError, blood_earcut.Error
     std.sys.Stdio.write_out("${slab.indices.len() / 3} triangles in the slab\n")?
 }
 ```
+
+### Your own point type
+
+`triangulate_with` reads the points through a function, so they can be in any layout, and nothing has
+to be converted or copied first. Coordinates are `f64`. For a GeoJSON polygon in one flat list of
+longitudes and latitudes:
+
+```blood
+// `coordinates` is a Vec<f64>, and `holes` has the index of each hole's first point.
+let count = coordinates.len() / 2
+let triangles = blood_earcut.triangulate_with(count, holes, blood_earcut.Options {}) { i =>
+    (coordinates[i * 2], coordinates[i * 2 + 1])
+}?
+```
+
+### All functions
 
 | Task | Call |
 |---|---|

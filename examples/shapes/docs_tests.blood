@@ -63,3 +63,14 @@ test "the examples for 3D" {
     let bvh = bloodvh.Bvh.build(tower.positions, tower.indices)?
     assert bvh.bounds().max == math.Vec3.new(9.0, 9.0, 33.0)
 }
+
+test "the README's example for other point types" {
+    // A square with a square hole.
+    let coordinates = [0.0f64, 0.0, 4.0, 0.0, 4.0, 4.0, 0.0, 4.0, 1.0, 1.0, 3.0, 1.0, 3.0, 3.0, 1.0, 3.0]
+    let holes: Vec<u32> = [4]
+    let count = coordinates.len() / 2
+    let triangles = blood_earcut.triangulate_with(count, holes, blood_earcut.Options {}) { i =>
+        (coordinates[i * 2], coordinates[i * 2 + 1])
+    }?
+    assert triangles.len() == 24
+}
