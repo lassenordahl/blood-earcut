@@ -1,5 +1,7 @@
 # blood-earcut
 
+[![BloodPkg](https://bloodpkg.org/badge/lassenordahl/blood-earcut.svg)](https://bloodpkg.org/pkg/lassenordahl/blood-earcut/)
+
 [![The buildings of Lower Manhattan in red, seen from above and to the side.](site/preview/card.png)](https://lassenordahl.github.io/blood-earcut/)
 
 A [Blood](https://blood-lang.org) port of [Mapbox's earcut](https://github.com/mapbox/earcut), a
